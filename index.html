@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDUVISTA | College of Excellence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --navy:#102747;
+  --blue:#1d4775;
+  --gold:#d9ad56;
+  --light:#f5f7fb;
+  --text:#26364a;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:white;
+}
+
+a { text-decoration:none;color:inherit; }
+button { cursor:pointer;font-family:inherit; }
+
+/* TOP BAR */
+.topbar {
+  background:var(--navy);
+  color:white;
+  padding:10px 7%;
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+}
+
+.topbar i { color:var(--gold);margin-right:6px; }
+
+/* HEADER */
+header {
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 15px #0000000c;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-icon {
+  width:45px;
+  height:45px;
+  border-radius:10px;
+  background:var(--navy);
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+
+.logo h2 {
+  color:var(--navy);
+  font-size:21px;
+  font-weight:800;
+}
+
+.logo p {
+  font-size:9px;
+  letter-spacing:2px;
+  color:#888;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:27px;
+}
+
+nav a {
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+}
+
+nav a:hover { color:var(--gold); }
+
+.nav-btn {
+  background:var(--navy);
+  color:white;
+  padding:12px 20px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:700;
+  border:none;
+}
+
+.menu-toggle {
+  display:none;
+  border:none;
+  background:none;
+  font-size:23px;
+  color:var(--navy);
+}
+
+/* HERO */
+.hero {
+  min-height:550px;
+  display:flex;
+  align-items:center;
+  padding:70px 8%;
+  background:
+    linear-gradient(90deg,#102747 0%,#102747e8 45%,#10274730 100%),
+    url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600')
+    center/cover;
+  color:white;
+}
+
+.hero-content { max-width:600px; }
+
+.hero-tag {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:800;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,6vw,68px);
+  line-height:1.12;
+  margin:22px 0;
+}
+
+.hero h1 span { color:var(--gold); }
+
+.hero p {
+  font-size:15px;
+  color:#d5deea;
+  line-height:1.9;
+  max-width:510px;
+  margin-bottom:30px;
+}
+
+.btn-gold {
+  background:var(--gold);
+  color:var(--navy);
+  padding:15px 26px;
+  border:none;
+  border-radius:4px;
+  font-weight:800;
+  font-size:13px;
+  display:inline-block;
+  transition:.3s;
+}
+
+.btn-gold:hover { background:white;transform:translateY(-3px); }
+
+.btn-outline {
+  border:1px solid white;
+  padding:14px 25px;
+  color:white;
+  display:inline-block;
+  margin-left:10px;
+  font-size:13px;
+  border-radius:4px;
+}
+
+/* STATS */
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:white;
+  padding:35px 7%;
+  box-shadow:0 5px 20px #00000008;
+}
+
+.stat {
+  text-align:center;
+  border-right:1px solid #eee;
+}
+
+.stat:last-child { border:0; }
+
+.stat h2 {
+  color:var(--navy);
+  font-size:32px;
+  font-weight:800;
+}
+
+.stat p {
+  font-size:12px;
+  color:#888;
+  margin-top:5px;
+}
+
+/* COMMON */
+section.content {
+  padding:85px 7%;
+}
+
+.heading {
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 45px;
+}
+
+.heading span {
+  color:#b18a3f;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.heading h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:36px;
+  margin:13px 0;
+}
+
+.heading p {
+  color:#777;
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* ABOUT */
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+.about-img { position:relative; }
+
+.about-img img {
+  width:100%;
+  height:390px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+.experience {
+  position:absolute;
+  bottom:-20px;
+  right:-15px;
+  background:var(--gold);
+  color:var(--navy);
+  padding:22px;
+  text-align:center;
+  border-radius:6px;
+}
+
+.experience h2 { font-size:30px; }
+
+.about-text span {
+  color:#b18a3f;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.about-text h2 {
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  color:var(--navy);
+  margin:15px 0;
+}
+
+.about-text p {
+  color:#777;
+  font-size:14px;
+  line-height:1.9;
+  margin-bottom:20px;
+}
+
+.about-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.about-list div {
+  font-size:13px;
+  font-weight:700;
+}
+
+.about-list i {
+  color:#b18a3f;
+  margin-right:8px;
+}
+
+/* COURSES */
+.courses-section { background:var(--light); }
+
+.courses {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.course {
+  background:white;
+  border-radius:8px;
+  overflow:hidden;
+  transition:.3s;
+  border:1px solid #eee;
+}
+
+.course:hover {
+  transform:translateY(-8px);
+  box-shadow:0 15px 35px #10274715;
+}
+
+.course img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+
+.course-info { padding:23px; }
+
+.course-info small {
+  color:#b18a3f;
+  font-weight:800;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.course-info h3 {
+  color:var(--navy);
+  font-size:20px;
+  margin:10px 0;
+}
+
+.course-info p {
+  color:#888;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.course-bottom {
+  border-top:1px solid #eee;
+  padding-top:15px;
+  margin-top:18px;
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:700;
+}
+
+.course-bottom a { color:#a47c32; }
+
+/* WHY US */
+.why {
+  background:var(--navy);
+  color:white;
+}
+
+.why .heading h2 { color:white; }
+.why .heading p { color:#c1ccdc; }
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.feature {
+  padding:30px;
+  background:#ffffff0b;
+  border:1px solid #ffffff20;
+  border-radius:7px;
+  text-align:center;
+}
+
+.feature i {
+  color:var(--gold);
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+.feature h3 { margin-bottom:12px; }
+
+.feature p {
+  font-size:13px;
+  line-height:1.8;
+  color:#bdc8d6;
+}
+
+/* FACILITIES */
+.facilities {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.facility {
+  position:relative;
+  height:250px;
+  overflow:hidden;
+  border-radius:8px;
+}
+
+.facility img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+
+.facility:hover img { transform:scale(1.08); }
+
+.facility h3 {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:25px 18px;
+  color:white;
+  background:linear-gradient(transparent,#000b);
+}
+
+/* ADMISSION */
+.admission {
+  margin:20px 7% 75px;
+  padding:55px;
+  border-radius:10px;
+  background:linear-gradient(100deg,#102747ee,#102747cc),
+  url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200') center/cover;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:white;
+  gap:20px;
+}
+
+.admission h2 {
+  font-family:'Playfair Display',serif;
+  font-size:34px;
+  margin:10px 0;
+}
+
+.admission p { color:#ddd;font-size:13px; }
+
+/* CONTACT */
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+}
+
+.contact-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  color:var(--navy);
+  margin-bottom:20px;
+}
+
+.contact-item {
+  display:flex;
+  gap:15px;
+  margin:25px 0;
+}
+
+.contact-item i {
+  color:#b18a3f;
+  font-size:21px;
+  width:25px;
+}
+
+.contact-item p {
+  font-size:13px;
+  color:#777;
+  line-height:1.7;
+}
+
+.contact-form {
+  padding:30px;
+  background:var(--light);
+  border-radius:8px;
+}
+
+.contact-form h3 {
+  color:var(--navy);
+  margin-bottom:20px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width:100%;
+  padding:14px;
+  margin-bottom:14px;
+  border:1px solid #e1e1e1;
+  border-radius:5px;
+  outline:none;
+  font-family:inherit;
+}
+
+.contact-form textarea {
+  height:100px;
+  resize:vertical;
+}
+
+.contact-form button {
+  width:100%;
+}
+
+/* FOOTER */
+footer {
+  background:#091b32;
+  color:white;
+  padding:50px 7% 20px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:35px;
+}
+
+footer h3 { margin-bottom:18px;color:var(--gold); }
+
+footer p,footer a {
+  font-size:13px;
+  color:#bdc8d6;
+  line-height:2.2;
+}
+
+footer a { display:block; }
+
+.copyright {
+  border-top:1px solid #ffffff20;
+  text-align:center;
+  padding-top:20px;
+  color:#8898ab;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+  nav { gap:12px; }
+  nav a { font-size:11px; }
+  .courses { grid-template-columns:repeat(2,1fr); }
+  .about { gap:30px; }
+}
+
+@media(max-width:650px) {
+  .topbar { justify-content:center; }
+  .topbar span:last-child { display:none; }
+
+  .menu-toggle { display:block; }
+
+  nav {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    width:100%;
+    background:white;
+    padding:25px;
+    flex-direction:column;
+    align-items:flex-start;
+    box-shadow:0 10px 15px #00000010;
+  }
+
+  nav.open { display:flex; }
+
+  .nav-btn { display:none; }
+
+  .hero { min-height:500px;padding:35px 7%; }
+  .hero h1 { font-size:43px; }
+
+  .stats { grid-template-columns:repeat(2,1fr);gap:30px; }
+  .stat:nth-child(2) { border:0; }
+
+  section.content { padding:60px 6%; }
+
+  .about,.contact-grid { grid-template-columns:1fr; }
+
+  .about-img img { height:300px; }
+
+  .courses,.features,.facilities { grid-template-columns:1fr; }
+
+  .heading h2 { font-size:29px; }
+
+  .admission {
+    margin:10px 5% 55px;
+    padding:35px 25px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .footer-grid { grid-template-columns:1fr;gap:25px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span><i class="fa-solid fa-envelope"></i> info@eduvista.edu</span>
+  <span><i class="fa-solid fa-phone"></i> +91 98765 43210</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    <div>
+      <h2>EDUVISTA</h2>
+      <p>COLLEGE OF EXCELLENCE</p>
+    </div>
+  </a>
+
+  <nav id="navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a href="#contact" class="nav-btn">ENQUIRE NOW</a>
+
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">WELCOME TO EDUVISTA COLLEGE</span>
+    <h1>Shape Your Future With <span>Knowledge.</span></h1>
+    <p>
+      Discover your potential, develop your skills and build a successful
+      career with our industry-focused academic programmes.
+    </p>
+    <a href="#courses" class="btn-gold">EXPLORE COURSES <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#about" class="btn-outline">KNOW MORE</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><h2>25+</h2><p>Years of Excellence</p></div>
+  <div class="stat"><h2>5000+</h2><p>Students</p></div>
+  <div class="stat"><h2>50+</h2><p>Expert Faculty</p></div>
+  <div class="stat"><h2>15+</h2><p>Academic Programmes</p></div>
+</div>
+
+<!-- ABOUT -->
+<section class="content" id="about">
+  <div class="about">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=900" alt="College campus">
+      <div class="experience">
+        <h2>25+</h2>
+        <p>Years of Excellence</p>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <span>ABOUT OUR INSTITUTION</span>
+      <h2>Empowering Students. Building Tomorrow.</h2>
+      <p>
+        EDUVISTA College is committed to providing quality education,
+        innovative learning and a supportive academic environment.
+        We encourage students to think creatively, explore new ideas
+        and become responsible professionals.
+      </p>
+      <div class="about-list">
+        <div><i class="fa-solid fa-circle-check"></i> Quality Education</div>
+        <div><i class="fa-solid fa-circle-check"></i> Expert Faculty</div>
+        <div><i class="fa-solid fa-circle-check"></i> Modern Campus</div>
+        <div><i class="fa-solid fa-circle-check"></i> Career Guidance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="content courses-section" id="courses">
+  <div class="heading">
+    <span>OUR ACADEMICS</span>
+    <h2>Explore Our Courses</h2>
+    <p>Choose a programme that matches your passion and career ambitions.</p>
+  </div>
+
+  <div class="courses">
+
+    <div class="course">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Computer Science">
+      <div class="course-info">
+        <small>UNDERGRADUATE</small>
+        <h3>B.Sc Computer Science</h3>
+        <p>Learn programming, algorithms, databases, software development and emerging technologies.</p>
+        <div class="course-bottom">
+          <span><i class="fa-regular fa-clock"></i> 3 Years</span>
+          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course">
+      <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600" alt="Business">
+      <div class="course-info">
+        <small>UNDERGRADUATE</small>
+        <h3>BBA</h3>
+        <p>Develop management, leadership, entrepreneurship and business communication skills.</p>
+        <div class="course-bottom">
+          <span><i class="fa-regular fa-clock"></i> 3 Years</span>
+          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="Commerce">
+      <div class="course-info">
+        <small>UNDERGRADUATE</small>
+        <h3>B.Com</h3>
+        <p>Explore accounting, finance, taxation, economics and business operations.</p>
+        <div class="course-bottom">
+          <span><i class="fa-regular fa-clock"></i> 3 Years</span>
+          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" alt="Technology">
+      <div class="course-info">
+        <small>UNDERGRADUATE</small>
+        <h3>B.Tech Information Technology</h3>
+        <p>Build technical expertise in computing, networks, cloud and modern IT systems.</p>
+        <div class="course-bottom">
+          <span><i class="fa-regular fa-clock"></i> 4 Years</span>
+          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course">
+      <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600" alt="Computer Applications">
+      <div class="course-info">
+        <small>UNDERGRADUATE</small>
+        <h3>BCA</h3>
+        <p>Gain practical knowledge of application development, programming and IT solutions.</p>
+        <div class="course-bottom">
+          <span><i class="fa-regular fa-clock"></i> 3 Years</span>
+          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course">
+      <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600" alt="Postgraduate">
+      <div class="course-info">
+        <small>POSTGRADUATE</small>
+        <h3>MCA</h3>
+        <p>Advance your expertise in software engineering, data science and computer applications.</p>
+        <div class="course-bottom">
+          <span><i class="fa-regular fa-clock"></i> 2 Years*</span>
+          <a href="#contact">ENQUIRE <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="content why">
+  <div class="heading">
+    <span>WHY CHOOSE US</span>
+    <h2>Experience Learning Beyond Classrooms</h2>
+    <p>We create opportunities for academic excellence and personal development.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <i class="fa-solid fa-book-open"></i>
+      <h3>Quality Education</h3>
+      <p>Well-structured academic programmes with practical learning experiences.</p>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-laptop-code"></i>
+      <h3>Modern Laboratories</h3>
+      <p>Technology-enabled laboratories that encourage innovation and experimentation.</p>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-briefcase"></i>
+      <h3>Career Development</h3>
+      <p>Placement guidance, internships, workshops and industry interaction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="content" id="facilities">
+  <div class="heading">
+    <span>CAMPUS LIFE</span>
+    <h2>Our Campus Facilities</h2>
+    <p>A welcoming campus with resources to support every student's journey.</p>
+  </div>
+
+  <div class="facilities">
+    <div class="facility">
+      <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700" alt="Library">
+      <h3>Central Library</h3>
+    </div>
+    <div class="facility">
+      <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=700" alt="Laboratory">
+      <h3>Advanced Laboratories</h3>
+    </div>
+    <div class="facility">
+      <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=700" alt="Campus">
+      <h3>Student Activities</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSION -->
+<div class="admission">
+  <div>
+    <span style="color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold">ADMISSIONS OPEN</span>
+    <h2>Start Your Journey With Us!</h2>
+    <p>Take the first step towards a brighter future.</p>
+  </div>
+  <a href="#contact" class="btn-gold">APPLY NOW <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+
+<!-- CONTACT -->
+<section class="content" id="contact">
+  <div class="heading">
+    <span>GET IN TOUCH</span>
+    <h2>Contact Our College</h2>
+    <p>Have questions about admissions or courses? Send us an enquiry.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>We'd Love to Hear From You</h3>
+
+      <div class="contact-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <div><strong>College Address</strong><p>Your College Address, City, Tamil Nadu, India</p></div>
+      </div>
+
+      <div class="contact-item">
+        <i class="fa-solid fa-phone"></i>
+        <div><strong>Phone Number</strong><p>+91 98765 43210</p></div>
+      </div>
+
+      <div class="contact-item">
+        <i class="fa-solid fa-envelope"></i>
+        <div><strong>Email Address</strong><p>info@eduvista.edu</p></div>
+      </div>
+
+      <div class="contact-item">
+        <i class="fa-solid fa-clock"></i>
+        <div><strong>Office Hours</strong><p>Monday - Saturday<br>9:00 AM - 5:00 PM</p></div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="sendEnquiry(event)">
+      <h3>Admission Enquiry</h3>
+      <input type="text" id="name" placeholder="Your Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+
+      <select id="course" required>
+        <option value="">Select Your Course</option>
+        <option>B.Sc Computer Science</option>
+        <option>BBA</option>
+        <option>B.Com</option>
+        <option>B.Tech Information Technology</option>
+        <option>BCA</option>
+        <option>MCA</option>
+      </select>
+
+      <textarea id="message" placeholder="Your Message"></textarea>
+
+      <button type="submit" class="btn-gold">SUBMIT ENQUIRY <i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3><i class="fa-solid fa-graduation-cap"></i> EDUVISTA</h3>
+      <p>Committed to excellence in education, innovation and student success. Building tomorrow's leaders through knowledge and opportunity.</p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#courses">Courses</a>
+      <a href="#facilities">Facilities</a>
+    </div>
+
+    <div>
+      <h3>Academics</h3>
+      <a href="#courses">Undergraduate</a>
+      <a href="#courses">Postgraduate</a>
+      <a href="#contact">Admissions</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © 2026 EDUVISTA College. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navigation").classList.toggle("open");
+}
+
+document.querySelectorAll("#navigation a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navigation").classList.remove("open");
+  });
+});
+
+function sendEnquiry(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const course = document.getElementById("course").value;
+
+  alert("Thank you, " + name +
+        "! Your enquiry for " + course +
+        " has been recorded in this demo.");
+
+  event.target.reset();
+}
+</script>
+
+</body>
+</html>
